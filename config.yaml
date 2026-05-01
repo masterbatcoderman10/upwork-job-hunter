@@ -1,0 +1,37 @@
+# Polling
+interval_minutes: 15          # poll every N minutes
+max_pages_per_cycle: 5       # max pages × 100 jobs = 500 jobs/cycle
+headless: true                # run camoufox headless; set false for first-run verification
+
+stagger_delay_seconds: 2.0   # delay between detail enrichment requests
+
+# Firefox profile
+firefox_profile: "6rd2ksu0.default-release"  # must match your live Firefox profile
+
+# Auth token — hint/fallback; auto-discovery overrides this
+# The live token rotates on Firefox restart. Auto-discovery scans all OAuth-shaped
+# cookies and tests each against the API to find a working one.
+token_cookie_name: "50d34a0esb"
+
+# Output
+output_dir: "./output"         # JSON files written here
+output_max_bytes: 10485760    # rotate if output file exceeds 10 MB
+output_keep_last: 10          # keep only the 10 most recent output files
+
+# SQLite dedupe store
+db_path: "./jobs.db"
+
+# Phase 1 hard filters (all empty/null = disabled)
+filters:
+  tier: ["tier1", "tier2"]   # Top Rated / Rising Talent; empty = no filter
+  workload: []               # e.g. ["Part-time", "Full-time"]; empty = any
+  budget_min: null           # USD equivalent minimum; null = no minimum
+  hires_min: null            # client totalHires minimum; null = no minimum
+  categories: []             # e.g. ["Web Development"]; empty = any
+
+# Auth verification
+auth:
+  verify_retries: 3          # retry up to N times if token is invalid
+  verify_backoff_seconds: 5  # seconds between retry attempts
+
+log_level: "INFO"             # DEBUG, INFO, WARNING, ERROR
